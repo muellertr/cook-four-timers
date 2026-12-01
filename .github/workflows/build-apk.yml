@@ -28,9 +28,16 @@ jobs:
           unzip -q Cook_Four_Timers_Android_Project.zip
           cp -R CookFourTimers/. .
 
-      - name: Align Java and Kotlin versions
+      - name: Align Kotlin JVM target with Java
         run: |
-          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle
+          cat >> app/build.gradle <<'EOF'
+
+          tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+              kotlinOptions {
+                  jvmTarget = "1.8"
+              }
+          }
+          EOF
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
