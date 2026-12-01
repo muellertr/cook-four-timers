@@ -25,7 +25,9 @@ jobs:
 
       - name: Extract project ZIP
         run: |
-          unzip -q Cook_Four_Timers_Android_Project.zip
+          ZIP_FILE=$(find . -maxdepth 1 -name 'Cook_Four_Timers_Android_Project*.zip' | head -n 1)
+          echo "Using ZIP file: $ZIP_FILE"
+          unzip -q "$ZIP_FILE"
           cp -R CookFourTimers/. .
 
       - name: Align Kotlin JVM target with Java
