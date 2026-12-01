@@ -22,13 +22,15 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
-            - name: Align Java and Kotlin versions
-        run: |
-          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle
+
       - name: Extract project ZIP
         run: |
           unzip -q Cook_Four_Timers_Android_Project.zip
           cp -R CookFourTimers/. .
+
+      - name: Align Java and Kotlin versions
+        run: |
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
